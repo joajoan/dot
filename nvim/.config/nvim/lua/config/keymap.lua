@@ -25,8 +25,6 @@ vim.keymap.set("x", "<leader>p", [["_dP]])
 
 -- Diagnostics.
 vim.keymap.set("n", "<leader>vd", vim.diagnostic.open_float)
-vim.keymap.set("n", "]d", vim.diagnostic.goto_next)
-vim.keymap.set("n", "[d", vim.diagnostic.goto_prev)
 
 -- Equate cancel to escape.
 vim.keymap.set({"i", "n"}, "<C-c>", "<Esc>")
