@@ -10,9 +10,6 @@ return {
     { "<leader>fc", "<CMD>FzfLua git_status<CR>" },
   },
   opts = {
-    grep = {
-      rg_opts = "--hidden --glob=!.git/ -e",
-    },
     buffers = {
       ignore_current_buffer = true,
       sort_lastused = true,
