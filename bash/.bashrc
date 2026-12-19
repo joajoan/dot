@@ -7,8 +7,8 @@ esac
 # Configure history
 HISTCONTROL=ignoreboth
 shopt -s histappend
-HISTSIZE=1000
-HISTFILESIZE=2000
+HISTSIZE=10000
+HISTFILESIZE=10000
 
 # Adapt window size
 shopt -s checkwinsize
