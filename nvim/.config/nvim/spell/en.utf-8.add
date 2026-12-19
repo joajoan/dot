@@ -35,7 +35,6 @@ params
 Zsh
 globbing
 Attrs
-timestamp
 Mediatool
 preprocess
 lemmatization
@@ -47,5 +46,4 @@ serializable
 hashable
 tradable
 Idempotently
-tiggered
-config
+triggered
