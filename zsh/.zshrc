@@ -2,9 +2,6 @@
 [ -f ~/.shell_profile ] && source ~/.shell_profile
 [ -f ~/.shellrc ] && source ~/.shellrc
 
-# Enable color support
-export TERM="xterm-256color"
-
 # Setup default prompt
 PROMPT='%B%F{green}%n@%m%f%b:%B%F{blue}%~%f%b$ '
 
