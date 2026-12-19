@@ -26,6 +26,19 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
   end,
 })
 
+-- Map dot- prefixed repo files to their real filetypes.
+vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
+  callback = function()
+    local name = vim.fn.expand("<afile>:t")
+    if name:match("^dot%-") then
+      local ft = vim.filetype.match({ filename = name:gsub("^dot%-", ".") })
+      if ft and ft ~= "" then
+        vim.bo.filetype = ft
+      end
+    end
+  end,
+})
+
 -- Create LSP-based shortcuts.
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("UserKeymap", { clear = true }),
