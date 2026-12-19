@@ -78,7 +78,8 @@ vim.opt.cursorline = true
 vim.filetype.add({
   filename = {
     [".shellrc"] = "sh",
-    [".zprofile"] = "zsh"
+    [".zprofile"] = "zsh",
+    ["rc"] = "sh"
   },
   pattern = {
     [".*%.shell_[a-z_]+"] = "sh",
