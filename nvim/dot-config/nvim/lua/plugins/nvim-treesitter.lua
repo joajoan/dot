@@ -16,6 +16,7 @@ return {
       "python",
       "sql",
       "rust",
+      "yaml",
     })
     -- Enable treesitter highlighting wherever a parser is available.
     vim.api.nvim_create_autocmd("FileType", {
