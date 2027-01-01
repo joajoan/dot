@@ -77,12 +77,10 @@ vim.opt.cursorline = true
 -- Specify file-types for target files.
 vim.filetype.add({
   filename = {
-    [".shellrc"] = "sh",
     [".zprofile"] = "zsh",
     ["rc"] = "sh"
   },
   pattern = {
-    [".*%.shell_[a-z_]+"] = "sh",
     [".*%.zsh[a-z_]+"] = "zsh",
   },
 })
