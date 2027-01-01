@@ -4,6 +4,29 @@ case $- in
       *) return;;
 esac
 
+# Login shells already load .bash_profile
+if ! shopt -q login_shell && [[ -f ~/.bash_profile ]]; then
+    source ~/.bash_profile
+fi
+
+# Configure editors
+export SUDO_EDITOR=nvim
+export EDITOR="${EDITOR:-nvim}"
+export VISUAL="${VISUAL:-$EDITOR}"
+
+# Export SSH socket on remote
+if [ -n "$SSH_CONNECTION" ] && [ -S ~/.ssh/auth_sock ]; then
+    export SSH_AUTH_SOCK=~/.ssh/auth_sock
+fi
+
+# Enable color support
+export COLORTERM=truecolor
+if [ -x /usr/bin/dircolors ]; then
+    eval "$(dircolors -b ~/.dircolors 2>/dev/null || dircolors -b)"
+    alias ls='ls --color=auto'
+    alias grep='grep --color=auto'
+fi
+
 # Configure history
 HISTCONTROL=ignoreboth
 shopt -s histappend
@@ -44,6 +67,10 @@ case "$TERM" in
         ;;
 esac
 
+# Python aliases
+alias python=python3
+alias pip=pip3
+
 # Set ls aliases
 alias ll='ls -alF'
 alias la='ls -A'
@@ -57,10 +84,6 @@ if ! shopt -oq posix; then
     source /etc/bash_completion
   fi
 fi
-
-# Load shell-agnostic configuration
-[ -f ~/.shell_profile ] && source ~/.shell_profile
-[ -f ~/.shellrc ] && source ~/.shellrc
 
 # Enable NVM Bash completion
 [ -s "$HOME/.nvm/bash_completion" ] && source "$HOME/.nvm/bash_completion"

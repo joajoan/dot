@@ -1,5 +1,21 @@
-# Load shell-agnostic profile
-[ -f ~/.shell_profile ] && source ~/.shell_profile
+# Prepend existing directories to PATH without duplicates
+prepend() {
+    if [[ -d "$1" && ":$PATH:" != *":$1:"* ]]; then
+        export PATH="$1:$PATH"
+    fi
+}
 
-# Load interactive Bash config
-[[ -f ~/.bashrc ]] && source ~/.bashrc
+prepend "$HOME/.cargo/bin"
+prepend "$HOME/.local/bin"
+prepend "$HOME/.opencode/bin"
+prepend "$HOME/.local/lib/flutter/bin"
+
+unset -f prepend
+
+# Configure NVM
+[ -s "$HOME/.nvm/nvm.sh" ] && source "$HOME/.nvm/nvm.sh"
+
+# Non-login shells are already running .bashrc
+if shopt -q login_shell && [[ -f ~/.bashrc ]]; then
+    source ~/.bashrc
+fi
