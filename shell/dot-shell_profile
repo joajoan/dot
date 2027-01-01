@@ -1,9 +1,0 @@
-# Safely prepend PATH
-prepend () { [ -d "$1" ] && [[ ":$PATH:" != *":$1:"* ]] && export PATH="$1:$PATH"; }
-prepend "$HOME/.cargo/bin"
-prepend "$HOME/.local/bin"
-prepend "$HOME/.opencode/bin"
-prepend "$HOME/.local/lib/flutter/bin"
-
-# Configure NVM
-[ -s "$HOME/.nvm/nvm.sh" ] && source "$HOME/.nvm/nvm.sh"
