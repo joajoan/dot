@@ -1,6 +1,29 @@
-# Load shell-agnostic configuration
-[ -f ~/.shell_profile ] && source ~/.shell_profile
-[ -f ~/.shellrc ] && source ~/.shellrc
+# Login shells already load .zprofile
+if [[ ! -o login && -f ~/.zprofile ]]; then
+    source ~/.zprofile
+fi
+
+# Configure editors
+export SUDO_EDITOR=nvim
+export EDITOR="${EDITOR:-nvim}"
+export VISUAL="${VISUAL:-$EDITOR}"
+
+# Export SSH socket on remote
+if [ -n "$SSH_CONNECTION" ] && [ -S ~/.ssh/auth_sock ]; then
+    export SSH_AUTH_SOCK=~/.ssh/auth_sock
+fi
+
+# Enable color support
+export COLORTERM=truecolor
+if [ -x /usr/bin/dircolors ]; then
+    eval "$(dircolors -b ~/.dircolors 2>/dev/null || dircolors -b)"
+    alias ls='ls --color=auto'
+    alias grep='grep --color=auto'
+fi
+
+# Python aliases
+alias python=python3
+alias pip=pip3
 
 # Setup default prompt
 PROMPT='%B%F{green}%n@%m%f%b:%B%F{blue}%~%f%b$ '
