@@ -33,9 +33,6 @@ shopt -s histappend
 HISTSIZE=10000
 HISTFILESIZE=10000
 
-# Adapt window size
-shopt -s checkwinsize
-
 # Enable globstar expansion
 shopt -s globstar
 
